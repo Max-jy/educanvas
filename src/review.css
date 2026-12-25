@@ -1,0 +1,131 @@
+.qr-box {
+  margin: 12px 0;
+  padding: 11px 13px;
+  background: #f6f7fd;
+  border: 1px solid #e4e6f4;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #4e5872;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.qr-box .qr-line,
+.qr-box .qr-actions,
+.qr-box strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.qr-box strong {
+  color: #5349a8;
+  font-weight: 600;
+}
+.qr-box svg {
+  width: 16px;
+  height: 16px;
+}
+.qr-box .qr-line > span {
+  color: #737d95;
+  font-size: 12px;
+}
+.qr-box.qr-warn {
+  background: #fffbf2;
+  border-color: #fae6be;
+}
+.qr-box.qr-warn strong,
+.qr-box.qr-warn .qr-line > span,
+.qr-box .qr-note {
+  color: #98540e;
+}
+.qr-box .qr-note {
+  margin-top: 5px;
+}
+.qr-box .qr-actions {
+  margin-top: 8px;
+}
+.qr-box button {
+  padding: 0 9px;
+  height: 30px;
+  border-radius: 7px;
+  background: white;
+  border: 1px solid #dcd7f8;
+  font-size: 12px;
+  color: #5b42c7;
+  gap: 4px;
+}
+.qr-box button:hover {
+  background: #efecff;
+}
+.qr-box .qr-report {
+  margin-top: 10px;
+  border-top: 1px solid #dde1ec;
+  padding-top: 8px;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.qr-box .qr-report .qr-line {
+  justify-content: space-between;
+}
+.qr-box .qr-report .qr-line button {
+  border: 0;
+  padding: 0 5px;
+  height: 24px;
+  background: transparent;
+}
+.qr-box small {
+  font-size: 12px;
+  color: #6a758c;
+}
+.qr-spin {
+  animation: qr-turn 1s linear infinite;
+}
+@keyframes qr-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ex-actions .qr-flag {
+  color: #a85408;
+  background: #fff4dc;
+  padding: 0 6px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.qr-consent {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f6f5ff;
+  font-size: 13px;
+  margin: 0 0 15px;
+  line-height: 1.6;
+}
+.qr-consent label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #50478d;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.qr-consent input[type="checkbox"] {
+  accent-color: #6845df;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+}
+.qr-consent small {
+  color: #5a6076;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.qr-report {
+  scroll-margin-block: 20px;
+}

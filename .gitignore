@@ -1,0 +1,43 @@
+# Dependencies and generated build assets
+node_modules/
+dist/
+/public/pdf/
+/public/THIRD-PARTY.txt
+*.tsbuildinfo
+
+# Local configuration, credentials and optional inference weights
+.env
+.env.*
+!.env.example
+.npmrc
+*.dpapi
+*.pem
+*.key
+*.pfx
+*.p12
+*.gguf
+.local-ai/
+
+# Private workspaces, imported media, backups and local exports
+data/
+workspace.json
+workspace.json.*
+/examples/
+/*.png
+/*.pdf
+/*.docx
+/*.zip
+/WeduBoard功能分析.md
+
+# Test output, logs and editor state
+test-results/
+playwright-report/
+blob-report/
+coverage/
+*.log
+*.tmp
+*.bak
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

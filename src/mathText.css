@@ -1,0 +1,40 @@
+.math-text,
+.math-fragment {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.math-fragment {
+  white-space: normal;
+  margin: 0 0.08em;
+  font-weight: 400;
+}
+.math-fragment .katex {
+  font-size: 1.08em;
+  text-indent: 0;
+  text-align: left;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+.math-fragment .katex .base {
+  white-space: nowrap;
+}
+.math-fragment:has(.mfrac, .sqrt) .katex {
+  line-height: 1.65;
+}
+.math-fragment .katex .mfrac {
+  vertical-align: baseline;
+}
+.math-fragment.math-line {
+  display: block;
+  text-align: center;
+  margin: 0.32em 0;
+}
+.math-line .katex {
+  font-size: 1.16em;
+}
+.math-fragment .katex svg {
+  stroke-width: initial;
+}
+.math-text .math-fragment .katex .base {
+  max-width: 100%;
+}

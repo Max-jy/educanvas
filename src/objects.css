@@ -1,0 +1,283 @@
+.stage {
+  --tool-shadow: 0 5px 18px #2524510a, 0 1px 4px #22263a0a;
+  --tool-border: #dfe3ed;
+  --tool-accent: #6545df;
+  --tool-active: #f0edff;
+  container-type: inline-size;
+}
+.stage .float,
+.object-bar,
+.ob-menu {
+  box-shadow: var(--tool-shadow);
+  border: 1px solid var(--tool-border);
+  background: #fff;
+  border-radius: 13px;
+}
+.stage .float button:not(.active),
+.object-bar button {
+  border-radius: 8px;
+  transition:
+    background 0.14s,
+    color 0.14s;
+}
+.stage .float button:not(.active):not(:disabled):hover,
+.object-bar button:not(:disabled):hover,
+.object-bar button[aria-expanded="true"],
+.stage .float button.snap-toggle[aria-pressed="true"] {
+  background: var(--tool-active);
+  color: var(--tool-accent);
+}
+.stage .float.undo {
+  z-index: 2;
+}
+.snap-toggle svg + svg {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+  background: var(--tool-active);
+  border-radius: 3px;
+}
+.object-bar {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 4;
+  padding: 5px;
+  width: max-content;
+  white-space: nowrap;
+  font-size: 13px;
+  box-shadow:
+    0 5px 20px #20204415,
+    0 2px 4px #23264308;
+}
+.object-bar button {
+  height: 33px;
+  min-width: 32px;
+  padding: 0 8px;
+  gap: 5px;
+}
+.object-bar button svg {
+  width: 16px;
+  height: 16px;
+}
+.object-bar button svg + svg {
+  width: 12px;
+}
+.object-bar .ob-action {
+  background: var(--tool-active);
+  color: var(--tool-accent);
+  font-weight: 600;
+}
+.object-bar button.ob-delete:hover {
+  color: #ce404c;
+  background: #fff1f2;
+}
+.object-bar i {
+  height: 17px;
+  margin: 0 3px;
+}
+.ob-count {
+  color: #69738c;
+  padding: 0 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ob-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  display: grid;
+  min-width: 148px;
+  gap: 2px;
+  padding: 6px;
+  box-shadow: 0 10px 30px #2024431c;
+  max-height: 42dvh;
+  overflow: auto;
+}
+.object-bar.above .ob-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.ob-menu button {
+  justify-content: flex-start;
+  gap: 9px;
+}
+.ob-menu button:not(:disabled) svg {
+  color: #7665be;
+}
+.ob-align {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 239px;
+}
+.object-bar.compact {
+  gap: 1px;
+}
+.object-bar.compact button {
+  padding-inline: 6px;
+}
+.object-bar.compact .ob-count {
+  padding-inline: 4px;
+}
+@container (max-width:640px) {
+  .stage .undo button {
+    width: 29px;
+  }
+  .stage .undo i {
+    margin: 0 2px;
+  }
+  .stage .undo {
+    gap: 0;
+  }
+}
+@container (max-width:600px) {
+  .stage .undo {
+    left: 10px;
+    top: 66px;
+  }
+  .stage .tip,
+  .stage .palette {
+    top: 10px;
+    left: 10px;
+    transform: none;
+  }
+  .stage .map-nav {
+    left: 12px;
+    transform: none;
+  }
+  .stage .rail {
+    max-height: calc(100% - 210px);
+    overflow-y: auto;
+    top: 53%;
+  }
+  .stage .rail:has(.popshape) {
+    overflow: visible;
+    max-height: none;
+  }
+  .stage .rail > .popshape {
+    left: calc(100% + 6px);
+    top: 48%;
+  }
+  .stage .rail > button {
+    flex-shrink: 0;
+  }
+  .stage .crop-help {
+    display: none;
+  }
+}
+@container (max-width:355px) {
+  .object-bar.compact .ob-count,
+  .object-bar.compact i {
+    display: none;
+  }
+}
+.board-quiet > header {
+  display: none;
+}
+.stage .zoom button[aria-pressed="true"] {
+  background: var(--tool-active);
+  color: var(--tool-accent);
+}
+.board-overview {
+  position: absolute;
+  bottom: 78px;
+  right: 18px;
+  width: min(256px, calc(100% - 24px));
+  background: white;
+  z-index: 4;
+  border: 1px solid var(--tool-border);
+  border-radius: 15px;
+  box-shadow: 0 8px 28px #27225d14;
+  padding: 9px 11px;
+  max-height: calc(100% - 165px);
+  overflow: auto;
+  font-size: 13px;
+}
+.ov-map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 232/130;
+  touch-action: none;
+  background: #f7f8fc;
+  cursor: crosshair;
+  border-radius: 8px;
+  margin: 5px 0 7px;
+  box-shadow: inset 0 0 0 1px #e8e9f3;
+}
+.ov-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: space-between;
+}
+.ov-row b {
+  margin: 0 auto 0 5px;
+  font-size: 14px;
+}
+.ov-row button {
+  display: flex;
+  align-items: center;
+  border-radius: 7px;
+  gap: 5px;
+  padding: 6px 7px;
+  color: #545973;
+  font-size: 13px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.ov-row button:is(:hover, .soft) {
+  color: var(--tool-accent);
+  background: var(--tool-active);
+}
+.ov-row button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.ov-row input {
+  min-width: 0;
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid var(--tool-border);
+  border-radius: 6px;
+}
+.ov-row button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ov-list,
+form.ov-row {
+  border-top: 1px solid #eceef5;
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.ov-list {
+  max-height: 150px;
+  overflow: auto;
+}
+.ov-list button:last-child {
+  flex-shrink: 0;
+  color: #888fa4;
+}
+.ov-list button:last-child:hover {
+  color: #c63d4b;
+  background: #fff1f1;
+}
+@container (max-width:360px) {
+  .stage .zoom button:not(:nth-child(2)) {
+    width: 23px;
+  }
+  .stage .zoom i,
+  .stage .paging i {
+    display: none;
+  }
+  .stage .zoom,
+  .stage .paging {
+    gap: 0;
+  }
+}
